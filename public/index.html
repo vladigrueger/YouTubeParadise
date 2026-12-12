@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101116">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent">
+
+    <meta name="description"
+          content="Private Mitglieder- und Zahlungsverwaltung">
+
+    <title>YouTube Paradise</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="./assets/icons/logo.svg">
+
+    <link rel="stylesheet" href="./css/app.css">
+
+    <script type="module" src="./js/app.js"></script>
+</head>
+
+<body>
+
+    <main id="login-screen" class="login-screen">
+
+        <div class="login-card">
+
+            <div class="logo-animation">
+                <div class="logo-glow"></div>
+
+                <img
+                    src="./assets/icons/logo.svg"
+                    alt="YouTube Paradise"
+                    class="login-logo">
+            </div>
+
+            <div class="brand">
+                <h1>YouTube <span>Paradise</span></h1>
+                <p>Deine Mitglieder. Deine Übersicht.</p>
+            </div>
+
+            <section id="login-panel" class="auth-panel">
+
+                <h2 id="auth-title">Anmelden</h2>
+
+                <p id="auth-description" class="muted">
+                    Melde dich mit deinem Passwort an.
+                </p>
+
+                <form id="login-form" autocomplete="off">
+
+                    <label for="login-password">Passwort</label>
+
+                    <div class="password-field">
+
+                        <input
+                            id="login-password"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Passwort eingeben"
+                            required>
+
+                        <button
+                            id="toggle-password"
+                            type="button"
+                            class="password-toggle"
+                            aria-label="Passwort anzeigen">
+                            Anzeigen
+                        </button>
+
+                    </div>
+                    <div id="password-confirmation-group" hidden>
+
+                        <label for="password-confirmation">
+                            Passwort wiederholen
+                        </label>
+
+                        <input
+                            id="password-confirmation"
+                            type="password"
+                            autocomplete="new-password"
+                            placeholder="Passwort erneut eingeben"
+                            disabled>
+
+                        <p class="password-hint">
+                            Verwende ein langes, einzigartiges Passwort
+                            mit mindestens 8 Zeichen.
+                        </p>
+
+                        <p class="password-hint">
+                            Ohne dein Passwort können verschlüsselte
+                            Daten nicht wiederhergestellt werden.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="login-submit"
+                        type="submit"
+                        class="button button-primary button-full">
+                        Anmelden
+                    </button>
+
+                </form>
+
+                <p id="login-message"
+                   class="message"
+                   role="status"
+                   aria-live="polite"></p>
+
+                                <button
+                    id="cancel-setup-button"
+                    type="button"
+                    class="button button-ghost button-full"
+                    hidden>
+                    Zurück zur Anmeldung
+                </button>
+
+                <div class="divider"></div>
+
+                <button
+                    id="setup-button"
+                    class="button button-secondary button-full">
+                    Ersteinrichtung
+                </button>
+
+                <button
+                    id="receive-login-button"
+                    class="button button-ghost button-full">
+                    Daten von einem anderen Gerät übernehmen
+                </button>
+
+            </section>
+
+            <footer class="login-footer">
+
+                <span class="status-dot"></span>
+                Lokale Datenverwaltung
+
+                <span class="footer-separator">·</span>
+
+                <span data-app-version>Version wird geladen</span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <div id="app-screen" class="app-screen" hidden>
+
+        <header class="app-header">
+
+            <div class="header-brand">
+
+                <img src="./assets/icons/logo.svg"
+                     alt=""
+                     class="header-logo">
+
+                <div>
+                    <strong>YouTube Paradise</strong>
+                    <small>Mitgliederverwaltung</small>
+                </div>
+
+            </div>
+
+            <button
+                id="settings-button"
+                class="icon-button"
+                aria-label="Einstellungen öffnen">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3
+                             M5 5l2 2M17 17l2 2
+                             M19 5l-2 2M7 17l-2 2"/>
+                    <circle cx="12" cy="12" r="8"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+        <section class="revenue-section" aria-label="Jahreseinnahmen">
+
+            <div class="revenue-card">
+
+                <div class="eyebrow">
+                    <span id="current-year"></span>
+                    <span class="revenue-indicator">Aktuell</span>
+                </div>
+
+                <strong id="current-revenue">0,00 €</strong>
+
+                <span class="muted">Gesamteinnahmen</span>
+
+            </div>
+
+            <div class="revenue-card previous-year">
+
+                <div class="eyebrow">
+                    <span id="previous-year"></span>
+                </div>
+
+                <strong id="previous-revenue">0,00 €</strong>
+
+                <span class="muted">Gesamteinnahmen</span>
+
+            </div>
+
+        </section>
+
+        <main class="dashboard">
+
+            <section class="panel overdue-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow accent">ZAHLUNGEN</span>
+                        <h2>Offene Zahlungen</h2>
+                    </div>
+
+                    <span id="overdue-count" class="badge">0</span>
+
+                </div>
+
+                <div id="overdue-list">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon success">✓</div>
+
+                        <strong>Alles auf dem aktuellen Stand</strong>
+
+                        <p>Keine überfälligen Zahlungen vorhanden.</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="panel members-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">VERWALTUNG</span>
+                        <h2>Mitglieder</h2>
+                    </div>
+
+                    <button
+                        id="add-member-button"
+                        class="icon-button add-button"
+                        aria-label="Mitglied hinzufügen">
+                        +
+                    </button>
+
+                </div>
+
+                <label for="member-select">Mitglied auswählen</label>
+
+                <select id="member-select">
+                    <option value="">Bitte auswählen</option>
+                </select>
+
+                <div id="member-empty" class="empty-state">
+
+                    <div class="empty-icon">◎</div>
+
+                    <strong>Kein Mitglied ausgewählt</strong>
+
+                    <p>Wähle ein Mitglied aus oder füge ein neues hinzu.</p>
+
+                </div>
+
+                <div id="member-details" hidden>
+
+                    <div class="member-profile">
+
+                        <div id="member-avatar" class="avatar"></div>
+
+                        <div class="member-name-group">
+                            <h3 id="member-name"></h3>
+                            <span id="member-payment-status"
+                                  class="badge"></span>
+                        </div>
+
+                        <button
+                            id="edit-member-button"
+                            class="button button-secondary">
+                            Bearbeiten
+                        </button>
+
+                    </div>
+
+                    <dl class="detail-list">
+
+                        <div>
+                            <dt>Eintrittsdatum</dt>
+                            <dd id="member-entry-date"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Jährlicher Betrag</dt>
+                            <dd id="member-amount"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Nächstes Bezahldatum</dt>
+                            <dd id="member-due-date"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Letzte Zahlung</dt>
+                            <dd id="member-last-payment"></dd>
+                        </div>
+
+                    </dl>
+
+                    <div class="notes-card">
+
+                        <span class="eyebrow">ZUSATZINFORMATIONEN</span>
+
+                        <p id="member-notes"></p>
+
+                    </div>
+
+                    <button
+                        id="member-paid-button"
+                        class="button button-success button-full">
+                        Zahlung bestätigen
+                    </button>
+
+                    <section class="history-section">
+
+                        <h3>Zahlungshistorie</h3>
+
+                        <div id="payment-history"></div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="app-footer">
+
+            <span class="status-dot"></span>
+            Lokale Datenverwaltung
+
+            <span class="footer-separator">·</span>
+
+            <span data-app-version></span>
+
+        </footer>
+
+    </div>
+
+    <dialog id="settings-dialog" class="dialog">
+
+        <div class="dialog-header">
+
+            <h2>Einstellungen</h2>
+
+            <button
+                class="icon-button"
+                data-close-dialog="settings-dialog"
+                aria-label="Einstellungen schließen">
+                ×
+            </button>
+
+        </div>
+
+        <div class="dialog-content">
+
+            <section class="settings-section">
+
+                <span class="eyebrow">DARSTELLUNG</span>
+
+                <h3>Erscheinungsbild</h3>
+
+                <div class="theme-options">
+
+                    <button
+                        class="theme-option"
+                        data-theme-choice="light"
+                        aria-pressed="false">
+
+                        <span class="theme-symbol">☀</span>
+                        <strong>Hell</strong>
+
+                    </button>
+
+                    <button
+                        class="theme-option"
+                        data-theme-choice="dark"
+                        aria-pressed="true">
+
+                        <span class="theme-symbol">☾</span>
+                        <strong>Dunkel</strong>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section class="settings-section">
+
+                <span class="eyebrow">GERÄTEWECHSEL</span>
+
+                <h3>Datenübertragung</h3>
+
+                <p class="muted">
+                    Übertrage deine Daten verschlüsselt auf ein anderes
+                    Gerät. Dein bisheriges Passwort bleibt erhalten.
+                </p>
+
+                <button
+                    id="send-data-button"
+                    class="button button-secondary button-full">
+                    Daten übertragen
+                </button>
+
+                <button
+                    id="receive-data-button"
+                    class="button button-secondary button-full">
+                    Daten empfangen
+                </button>
+
+            </section>
+
+            <section class="settings-section" id="update-section">
+
+                <span class="eyebrow">SOFTWARE</span>
+
+                <h3>App-Updates</h3>
+
+                <p class="muted">
+                    Suche manuell nach neuen Versionen auf GitHub Pages.
+                    Deine gespeicherten Mitgliederdaten bleiben bei
+                    regulären App-Updates erhalten.
+                </p>
+
+                <dl class="detail-list update-details">
+
+                    <div>
+                        <dt>Installierte Version</dt>
+                        <dd id="installed-version">–</dd>
+                    </div>
+
+                    <div>
+                        <dt>Verfügbare Version</dt>
+                        <dd id="available-version">Nicht geprüft</dd>
+                    </div>
+
+                    <div>
+                        <dt>Letzte Suche</dt>
+                        <dd id="last-update-check">Noch nie</dd>
+                    </div>
+
+                    <div>
+                        <dt>GitHub Pages</dt>
+                        <dd id="update-server-status">Nicht geprüft</dd>
+                    </div>
+
+                </dl>
+
+                <button
+                    id="check-update-button"
+                    class="button button-primary button-full">
+                    Nach Updates suchen
+                </button>
+
+                <button
+                    id="install-update-button"
+                    class="button button-success button-full"
+                    hidden>
+                    Update installieren
+                </button>
+
+                <p id="update-message"
+                   class="message"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </section>
+
+            <section class="settings-section">
+
+                <span class="eyebrow">SICHERHEIT</span>
+
+                <h3>Anmeldung</h3>
+                <dl class="detail-list">
+
+                    <div>
+                        <dt>Datenverschlüsselung</dt>
+                        <dd>AES-256-GCM</dd>
+                    </div>
+
+                    <div>
+                        <dt>Datenspeicherung</dt>
+                        <dd>Nur lokal</dd>
+                    </div>
+
+                    <div>
+                        <dt>Inaktivitätssperre</dt>
+                        <dd>5 Minuten</dd>
+                    </div>
+
+                    <div>
+                        <dt>Hintergrundsperre</dt>
+                        <dd>60 Sekunden</dd>
+                    </div>
+
+                </dl>
+
+                <p class="muted">
+                    Dein Passwort wird nicht im Klartext gespeichert.
+                    Beim Gerätewechsel wird die verschlüsselte
+                    Datenbank übernommen.
+                </p>
+
+
+                <button
+                    id="logout-button"
+                    class="button button-danger button-full">
+                    Abmelden
+                </button>
+
+            </section>
+
+        </div>
+
+    </dialog>
+
+    <dialog id="member-dialog" class="dialog">
+
+    <div class="dialog-header">
+
+        <h2>Mitglied hinzufügen</h2>
+
+    </div>
+
+    <div class="dialog-body">
+
+        <div id="member-form-fields"></div>
+
+    </div>
+
+</dialog>
+
+    <dialog id="confirmation-dialog" class="dialog compact-dialog">
+
+        <div class="dialog-header">
+            <h2 id="confirmation-title">Bestätigung</h2>
+        </div>
+
+        <div class="dialog-content">
+
+            <p id="confirmation-text"></p>
+
+            <div class="form-actions">
+
+                <button
+                    id="confirmation-cancel"
+                    class="button button-secondary">
+                    Abbrechen
+                </button>
+
+                <button
+                    id="confirmation-accept"
+                    class="button button-primary">
+                    Bestätigen
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <dialog id="transfer-dialog" class="dialog">
+
+        <div class="dialog-header">
+
+            <h2>Geräteübertragung</h2>
+
+            <button
+                class="icon-button"
+                data-close-dialog="transfer-dialog"
+                aria-label="Dialog schließen">
+                ×
+            </button>
+
+        </div>
+
+        <div id="transfer-content" class="dialog-content"></div>
+
+    </dialog>
+
+    <div id="toast-container"
+         class="toast-container"
+         aria-live="polite"></div>
+
+</body>
+</html>
