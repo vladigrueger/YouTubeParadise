@@ -1,0 +1,27 @@
+ich möchte eine PWA für ios entwickeln, die soll YouTube Paradise heissen. Die PWA soll über Github Pages updates beziehen während der Entwicklung, später soll Github Pages deaktiviert werden und für updates aktiviert werden und ich brauche einen Lösungsweg die PWA zum beispiel per qr code oder ähnliches vom alten gerät aufs neue komplett zu übertragen mit allen datenbanken/passwörtern. Keine manuellen Datenbank exports/imports. Die PWA soll Benutzer in meinem Youtube Premium Account verwalten. Folgendes soll die app enthalten:a
+-drop down menü zur auswahl eines mitglieds
+-hell dunkel modus als einstellung für die app
+-beim öffnen der PWA direktes login ui mit animiertem logo
+-beim auswählen eines mitglieds alle informationen anzeigen über dieses mitglied
+-beim öffnen der PWA sollen die personen angezeigt werden die dran zum bezahlen sind aber über ihr zahldatum hinaus sind. Bei erfolgreicher Bezahlung soll per Button betätigung automatisch das datum für das nächste jahr eingetragen werden und die person soll aus der Kategorie offene bezahlung verschwinden
+-alle benutzerdaten sind editierbar über einen edit button
+-neue benutzer mit einem plus symbol hinzufügen und alle wichtigen informationen der reihe nach eintragen/abfragen
+-Passwort abfrage beim einloggen
+-benutzerdaten: Eintrittsdatum, zu zahlender Betrag, nächstes bezahl datum, name, zusatzinformation
+-bezahlung findet einmal im jahr statt
+-gesamteinnahmen immer sichtbar vom letzten jahr und dem aktuellen jahr
+-PWA soll am ende komplett lokal laufen
+-vorhandene programme: vs-code, github
+-gib mir ausschließlich powershell codes für vs-code
+
+Rules:
+-möglichst alles über VS-Code Terminal umsetzen.
+-keine ue, oe, ae sondern ü, ö, ä.
+-möglichst mehrere Schritte hintereinander ohne Freigabe Aufforderung.
+-bei einer notwendigen freigabe durch mich, wird diese mit "j" gegeben.
+-bei keine freigabe für die nächsten Schritte wird dies durch "n" deklariert und ich erwarte einen Code, der die fehleranalyse in eine txt datei ausgibt.
+-es darf ausschließlich im Projekt Ordner D:\YoutubeParadise gearbeitet werden, das gilt für neue Ordnererstellung und alles was mit dem Projekt zu tun hat. Bei Notwendigkeit können Ausnahmen durch mich bestätigt werden.
+-Keine Backups oder unnötigen Testimplementionen, außer es ist notwendig.
+-Dokumentationen sollen möglichst in einem Ordner gelagert werden.
+
+beginne mit einem terminal code, der dir den aktuellen projekt stand in einer txt datei nennt.
